@@ -49,7 +49,7 @@ struct RootView: View {
             SettingsView()
                 .environment(store)
         }
-        .alert("Client HQ could not save", isPresented: Binding(
+        .alert("Keepside could not save", isPresented: Binding(
             get: { store.lastError != nil },
             set: { if !$0 { store.lastError = nil } }
         )) {
@@ -68,26 +68,22 @@ private struct SidebarView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             HStack(spacing: 10) {
-                ZStack {
-                    RoundedRectangle(cornerRadius: 10, style: .continuous).fill(Palette.accent)
-                    Image(systemName: "person.crop.rectangle.stack")
-                        .font(.system(size: 15, weight: .bold))
-                        .foregroundStyle(Color.black.opacity(0.78))
-                }
-                .frame(width: 34, height: 34)
+                Image("KeepsideIcon", bundle: .module)
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 38, height: 38)
                 VStack(alignment: .leading, spacing: 1) {
-                    Text("CLIENT HQ").font(.system(size: 13, weight: .bold, design: .rounded)).tracking(1.1)
-                    Text("Your client desk").font(.system(size: 10, weight: .medium)).foregroundStyle(Palette.tertiary)
+                    Text("Keepside").font(.system(size: 18, weight: .semibold, design: .serif))
+                    Text("Client work, kept close").font(.system(size: 10, weight: .medium)).foregroundStyle(Palette.tertiary)
                 }
             }
             .foregroundStyle(Palette.text)
             .padding(.horizontal, 18)
-            .padding(.top, 20)
-            .padding(.bottom, 28)
+            .padding(.top, 46)
+            .padding(.bottom, 24)
 
-            Text("WORKSPACE")
-                .font(.system(size: 9, weight: .bold))
-                .tracking(1.3)
+            Text("Workspace")
+                .font(.system(size: 10, weight: .semibold))
                 .foregroundStyle(Palette.tertiary)
                 .padding(.horizontal, 19)
                 .padding(.bottom, 8)
@@ -112,10 +108,9 @@ private struct SidebarView: View {
                         .foregroundStyle(selection == section ? Palette.text : Palette.secondary)
                         .padding(.horizontal, 12)
                         .frame(height: 36)
-                        .background(selection == section ? Palette.raisedHover : Color.clear, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
                         .overlay(alignment: .leading) {
                             if selection == section {
-                                Capsule().fill(Palette.accent).frame(width: 2, height: 17).offset(x: -1)
+                                Rectangle().fill(Palette.accent).frame(width: 2, height: 20).offset(x: -1)
                             }
                         }
                     }
@@ -163,7 +158,7 @@ struct SettingsView: View {
         VStack(spacing: 0) {
             HStack {
                 VStack(alignment: .leading, spacing: 3) {
-                    Text("Settings").font(.system(size: 20, weight: .semibold, design: .rounded))
+                    Text("Settings").font(.system(size: 22, weight: .semibold, design: .serif))
                     Text("One workspace, stored on this Mac.").font(.bodyRegular).foregroundStyle(Palette.secondary)
                 }
                 Spacer()
@@ -183,7 +178,7 @@ struct SettingsView: View {
                     Button("Clear workspace", role: .destructive) { confirmReset = true }
                 }
                 Section {
-                    Text("Client HQ has no account, hosted backend, tracking, automation engine, or third-party data connection.")
+                    Text("Keepside has no account, hosted backend, tracking, automation engine, or third-party data connection.")
                         .foregroundStyle(Palette.secondary)
                 }
             }
@@ -197,7 +192,7 @@ struct SettingsView: View {
             Button("Cancel", role: .cancel) {}
             Button("Clear", role: .destructive) { store.resetWorkspace() }
         } message: {
-            Text("This removes every client, contact, email, work item, meeting, and note from Client HQ.")
+            Text("This removes every client, contact, email, work item, meeting, and note from Keepside.")
         }
     }
 

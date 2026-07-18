@@ -1,5 +1,5 @@
 import XCTest
-@testable import ClientHQ
+@testable import Keepside
 
 @MainActor
 final class ClientStoreTests: XCTestCase {

@@ -1,19 +1,19 @@
 import SwiftUI
 
 enum Palette {
-    static let canvas = Color(red: 0.055, green: 0.063, blue: 0.075)
-    static let sidebar = Color(red: 0.043, green: 0.049, blue: 0.058)
-    static let raised = Color.white.opacity(0.045)
-    static let raisedHover = Color.white.opacity(0.075)
-    static let divider = Color.white.opacity(0.105)
-    static let text = Color(red: 0.94, green: 0.945, blue: 0.95)
-    static let secondary = Color.white.opacity(0.60)
-    static let tertiary = Color.white.opacity(0.36)
-    static let accent = Color(red: 0.48, green: 0.86, blue: 0.71)
-    static let accentMuted = accent.opacity(0.13)
-    static let amber = Color(red: 0.94, green: 0.70, blue: 0.34)
-    static let red = Color(red: 0.94, green: 0.42, blue: 0.42)
-    static let blue = Color(red: 0.42, green: 0.68, blue: 0.95)
+    static let canvas = Color(red: 0.965, green: 0.953, blue: 0.925)
+    static let sidebar = Color(red: 0.925, green: 0.905, blue: 0.865)
+    static let raised = Color.white.opacity(0.55)
+    static let raisedHover = Color.black.opacity(0.055)
+    static let divider = Color.black.opacity(0.12)
+    static let text = Color(red: 0.12, green: 0.115, blue: 0.105)
+    static let secondary = Color.black.opacity(0.58)
+    static let tertiary = Color.black.opacity(0.38)
+    static let accent = Color(red: 0.52, green: 0.075, blue: 0.12)
+    static let accentMuted = accent.opacity(0.09)
+    static let amber = Color(red: 0.64, green: 0.39, blue: 0.08)
+    static let red = Color(red: 0.68, green: 0.12, blue: 0.10)
+    static let blue = Color(red: 0.20, green: 0.37, blue: 0.48)
 }
 
 enum Layout {
@@ -24,8 +24,8 @@ enum Layout {
 }
 
 extension Font {
-    static let pageTitle = Font.system(size: 28, weight: .semibold, design: .rounded)
-    static let sectionTitle = Font.system(size: 16, weight: .semibold, design: .rounded)
+    static let pageTitle = Font.system(size: 30, weight: .semibold, design: .serif)
+    static let sectionTitle = Font.system(size: 16, weight: .semibold)
     static let bodyStrong = Font.system(size: 13, weight: .semibold)
     static let bodyRegular = Font.system(size: 13, weight: .regular)
     static let smallLabel = Font.system(size: 11, weight: .medium)
@@ -33,15 +33,7 @@ extension Font {
 
 struct AppCanvas: View {
     var body: some View {
-        ZStack(alignment: .topTrailing) {
-            Palette.canvas
-            Circle()
-                .fill(Palette.accent.opacity(0.035))
-                .frame(width: 480, height: 480)
-                .blur(radius: 90)
-                .offset(x: 170, y: -260)
-        }
-        .ignoresSafeArea()
+        Palette.canvas.ignoresSafeArea()
     }
 }
 
@@ -52,9 +44,8 @@ struct PageHeader: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(eyebrow.uppercased())
+            Text(eyebrow)
                 .font(.smallLabel)
-                .tracking(1.4)
                 .foregroundStyle(Palette.accent)
             Text(title)
                 .font(.pageTitle)
@@ -102,12 +93,11 @@ struct StatusBadge: View {
     var color: Color = Palette.secondary
 
     var body: some View {
-        Text(text)
-            .font(.smallLabel)
-            .foregroundStyle(color)
-            .padding(.horizontal, 8)
-            .padding(.vertical, 4)
-            .background(color.opacity(0.11), in: Capsule())
+        HStack(spacing: 5) {
+            Circle().fill(color).frame(width: 6, height: 6)
+            Text(text).font(.smallLabel)
+        }
+        .foregroundStyle(color)
     }
 }
 
@@ -126,7 +116,7 @@ struct ClientMark: View {
             RoundedRectangle(cornerRadius: size * 0.30, style: .continuous)
                 .fill(Palette.accentMuted)
             Text(initials)
-                .font(.system(size: size * 0.31, weight: .bold, design: .rounded))
+                .font(.system(size: size * 0.31, weight: .semibold, design: .serif))
                 .foregroundStyle(Palette.accent)
         }
         .frame(width: size, height: size)
@@ -166,7 +156,7 @@ struct PrimaryButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.bodyStrong)
-            .foregroundStyle(Color.black.opacity(0.82))
+            .foregroundStyle(Color.white)
             .padding(.horizontal, 14)
             .padding(.vertical, 8)
             .background(Palette.accent.opacity(configuration.isPressed ? 0.72 : 1), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
@@ -180,7 +170,7 @@ struct QuietButtonStyle: ButtonStyle {
             .foregroundStyle(Palette.text)
             .padding(.horizontal, 12)
             .padding(.vertical, 7)
-            .background(configuration.isPressed ? Palette.raisedHover : Palette.raised, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+            .background(configuration.isPressed ? Palette.raisedHover : Color.clear, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
             .overlay { RoundedRectangle(cornerRadius: 8, style: .continuous).stroke(Palette.divider) }
     }
 }
@@ -189,9 +179,8 @@ struct FormLabel: View {
     let text: String
     init(_ text: String) { self.text = text }
     var body: some View {
-        Text(text.uppercased())
+        Text(text)
             .font(.smallLabel)
-            .tracking(0.7)
             .foregroundStyle(Palette.tertiary)
     }
 }

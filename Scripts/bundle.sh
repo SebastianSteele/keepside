@@ -1,10 +1,10 @@
 #!/bin/zsh
-# Build, sign, verify, and install the one canonical Client HQ app bundle.
+# Build, sign, verify, and install the one canonical Keepside app bundle.
 set -euo pipefail
 
 CONFIG="${1:-release}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-APP_NAME="Client HQ.app"
+APP_NAME="Keepside.app"
 DEST="/Applications/$APP_NAME"
 VERSION_CONFIG="$ROOT/Config/Version.xcconfig"
 CHANGELOG="$ROOT/CHANGELOG.md"
@@ -22,11 +22,11 @@ APP="$STAGE/$APP_NAME"
 cd "$ROOT"
 swift build -c "$CONFIG"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
-cp ".build/$CONFIG/ClientHQ" "$APP/Contents/MacOS/Client HQ"
+cp ".build/$CONFIG/Keepside" "$APP/Contents/MacOS/Keepside"
 
 if [[ ! -f "$ROOT/Resources/AppIcon.icns" ]]; then
   ICON_TMP="$(mktemp -d)"
-  swift "$ROOT/Scripts/make_icon.swift" "$ICON_TMP/icon_1024.png"
+  sips -z 1024 1024 "$ROOT/Sources/Keepside/Resources/KeepsideIcon.png" --out "$ICON_TMP/icon_1024.png" >/dev/null
   ICONSET="$ICON_TMP/AppIcon.iconset"
   mkdir -p "$ICONSET"
   for size in 16 32 128 256 512; do
@@ -42,10 +42,10 @@ cat > "$APP/Contents/Info.plist" << PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
-<key>CFBundleName</key><string>Client HQ</string>
-<key>CFBundleDisplayName</key><string>Client HQ</string>
-<key>CFBundleIdentifier</key><string>com.sebastiansepulveda.clienthq</string>
-<key>CFBundleExecutable</key><string>Client HQ</string>
+<key>CFBundleName</key><string>Keepside</string>
+<key>CFBundleDisplayName</key><string>Keepside</string>
+<key>CFBundleIdentifier</key><string>com.sebastiansepulveda.keepside</string>
+<key>CFBundleExecutable</key><string>Keepside</string>
 <key>CFBundleIconFile</key><string>AppIcon</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>CFBundleShortVersionString</key><string>$MARKETING_VERSION</string>
@@ -57,15 +57,15 @@ cat > "$APP/Contents/Info.plist" << PLIST
 </dict></plist>
 PLIST
 
-SIGNING_IDENTITY="${CLIENTHQ_SIGNING_IDENTITY:-$(security find-identity -v -p codesigning 2>/dev/null | awk -F\" '/Apple Development:|Developer ID Application:/{print $2; exit}')}"
+SIGNING_IDENTITY="${KEEPSIDE_SIGNING_IDENTITY:-$(security find-identity -v -p codesigning 2>/dev/null | awk -F\" '/Apple Development:|Developer ID Application:/{print $2; exit}')}"
 if [[ -n "$SIGNING_IDENTITY" ]]; then
   codesign --force --deep --options runtime --timestamp=none --sign "$SIGNING_IDENTITY" "$APP"
 else
   codesign --force --deep --sign - "$APP"
 fi
 
-INSTALLING="/Applications/.Client HQ.app.installing.$$"
-BACKUP="/Applications/.Client HQ.app.previous.$$"
+INSTALLING="/Applications/.Keepside.app.installing.$$"
+BACKUP="/Applications/.Keepside.app.previous.$$"
 rm -rf "$INSTALLING" "$BACKUP"
 ditto "$APP" "$INSTALLING"
 codesign --verify --deep --strict "$INSTALLING"

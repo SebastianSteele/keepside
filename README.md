@@ -1,6 +1,12 @@
-# Client HQ
+<p align="center">
+  <img src="Sources/Keepside/Resources/KeepsideIcon.png" width="112" alt="Keepside logo">
+</p>
 
-Client HQ is a native, local-first client management app for macOS. It keeps
+<h1 align="center">Keepside</h1>
+
+<p align="center">Client work, kept close.</p>
+
+Keepside is a native, local-first client management app for macOS. It keeps
 clients, contacts, email history, work, meetings, notes, relationship health,
 commercial context, and next steps in one calm workspace.
 
@@ -32,20 +38,20 @@ analytics tracker, AI assistant, or vendor-specific workflow.
 ```sh
 swift build
 swift test
-swift run ClientHQ
+swift run Keepside
 ```
 
 To build and install the native application bundle:
 
 ```sh
 Scripts/bundle.sh release
-open "/Applications/Client HQ.app"
+open "/Applications/Keepside.app"
 ```
 
 Client data is stored at:
 
 ```text
-~/Library/Application Support/ClientHQ/workspace.json
+~/Library/Application Support/Keepside/workspace.json
 ```
 
 ## Data ownership
@@ -54,14 +60,14 @@ Client data is stored at:
 activity, and related records are derived from that model. All mutations go
 through `ClientStore`, which writes the workspace atomically after each change.
 
-Client HQ does not send workspace data to a server. The only external action is
+Keepside does not send workspace data to a server. The only external action is
 opening a `mailto:` draft in the user's chosen mail app when they select
 Open in Mail.
 
 ## Project structure
 
 ```text
-Sources/ClientHQ/
+Sources/Keepside/
   App/           app entry point and navigation state
   DesignSystem/  shared visual tokens and controls
   Models/        canonical workspace schema
@@ -74,4 +80,4 @@ See [ARCHITECTURE.md](ARCHITECTURE.md) for contribution rules.
 
 ## License
 
-Client HQ is available under the MIT License.
+Keepside is available under the MIT License.

@@ -13,7 +13,7 @@ struct OverviewView: View {
     @Environment(AppState.self) private var appState
     private var greeting: String {
         let name = store.workspace.settings.operatorName.trimmingCharacters(in: .whitespacesAndNewlines)
-        return name.isEmpty ? "Your client desk" : "Good to see you, \(name)"
+        return name.isEmpty ? "Today" : "Good to see you, \(name)"
     }
 
     var body: some View {
@@ -25,7 +25,7 @@ struct OverviewView: View {
                     Button("New client") { appState.newClient() }.buttonStyle(PrimaryButtonStyle())
                 }
                 if store.workspace.clients.isEmpty {
-                    QuietEmptyState(symbol: "person.2", title: "Start with your first client", detail: "Add a real client or load a sample workspace to explore Client HQ.", actionTitle: "Load sample workspace", action: store.loadSampleWorkspace)
+                    QuietEmptyState(symbol: "person.2", title: "Start with your first client", detail: "Add a real client or load a sample workspace to explore Keepside.", actionTitle: "Load sample workspace", action: store.loadSampleWorkspace)
                         .frame(minHeight: 420)
                 } else {
                     HStack(alignment: .top, spacing: 34) {
@@ -101,7 +101,7 @@ struct ClientsView: View {
     var body: some View {
         HStack(spacing: 0) {
             VStack(spacing: 0) {
-                HStack { Text("Clients").font(.system(size: 20, weight: .semibold, design: .rounded)); Spacer(); Button { appState.newClient() } label: { Image(systemName: "plus") }.buttonStyle(.plain).foregroundStyle(Palette.accent) }.padding(20)
+                HStack { Text("Clients").font(.system(size: 23, weight: .semibold, design: .serif)); Spacer(); Button { appState.newClient() } label: { Image(systemName: "plus") }.buttonStyle(.plain).foregroundStyle(Palette.accent) }.padding(20)
                 TextField("Search clients", text: $search).clientInput().padding(.horizontal, 14).padding(.bottom, 12)
                 Rectangle().fill(Palette.divider).frame(height: 1)
                 ScrollView {
@@ -177,7 +177,7 @@ private struct ClientDetail: View {
 struct EmailView: View {
     @Environment(ClientStore.self) private var store
     @Environment(AppState.self) private var appState
-    var body: some View { Page { VStack(alignment: .leading, spacing: 28) { HStack(alignment: .bottom) { PageHeader(eyebrow: "Communications", title: "Email", detail: "Client conversations kept with the relationship record."); Spacer(); Button("Write email") { appState.newEmail() }.buttonStyle(PrimaryButtonStyle()) }; SectionHeading("History", detail: "Compose in Client HQ, send with your default mail app"); ForEach(store.workspace.emails.sorted { $0.date > $1.date }) { email in Button { appState.editingEmail = email; appState.emailEditorPresented = true } label: { EmailRow(email: email) }.buttonStyle(.plain) }; if store.workspace.emails.isEmpty { QuietEmptyState(symbol: "envelope", title: "No email recorded", detail: "Write an email or log a received message to start a client communication history.", actionTitle: "Write email", action: { appState.newEmail() }).frame(height: 360) } } } }
+    var body: some View { Page { VStack(alignment: .leading, spacing: 28) { HStack(alignment: .bottom) { PageHeader(eyebrow: "Communications", title: "Email", detail: "Client conversations kept with the relationship record."); Spacer(); Button("Write email") { appState.newEmail() }.buttonStyle(PrimaryButtonStyle()) }; SectionHeading("History", detail: "Compose in Keepside, send with your default mail app"); ForEach(store.workspace.emails.sorted { $0.date > $1.date }) { email in Button { appState.editingEmail = email; appState.emailEditorPresented = true } label: { EmailRow(email: email) }.buttonStyle(.plain) }; if store.workspace.emails.isEmpty { QuietEmptyState(symbol: "envelope", title: "No email recorded", detail: "Write an email or log a received message to start a client communication history.", actionTitle: "Write email", action: { appState.newEmail() }).frame(height: 360) } } } }
 }
 
 struct WorkView: View {
@@ -202,7 +202,7 @@ struct WorkRow: View {
 
 struct MeetingRow: View {
     @Environment(ClientStore.self) private var store; let meeting: MeetingRecord
-    var body: some View { HStack(spacing: 14) { VStack(spacing: 1) { Text(meeting.startDate.formatted(.dateTime.day())).font(.system(size: 18, weight: .semibold, design: .rounded)); Text(meeting.startDate.formatted(.dateTime.month(.abbreviated)).uppercased()).font(.system(size: 9, weight: .bold)).foregroundStyle(Palette.accent) }.frame(width: 36); VStack(alignment: .leading, spacing: 3) { Text(meeting.title).font(.bodyStrong); Text([meeting.startDate.timeOnly, store.client(meeting.clientID)?.name, meeting.location].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · ")).font(.smallLabel).foregroundStyle(Palette.secondary) }; Spacer(); Text("\(meeting.durationMinutes) min").font(.smallLabel).foregroundStyle(Palette.tertiary) }.foregroundStyle(Palette.text).padding(.vertical, 11).overlay(alignment: .bottom) { Rectangle().fill(Palette.divider).frame(height: 1) } }
+    var body: some View { HStack(spacing: 14) { VStack(spacing: 1) { Text(meeting.startDate.formatted(.dateTime.day())).font(.system(size: 18, weight: .semibold, design: .serif)); Text(meeting.startDate.formatted(.dateTime.month(.abbreviated))).font(.system(size: 9, weight: .semibold)).foregroundStyle(Palette.accent) }.frame(width: 36); VStack(alignment: .leading, spacing: 3) { Text(meeting.title).font(.bodyStrong); Text([meeting.startDate.timeOnly, store.client(meeting.clientID)?.name, meeting.location].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · ")).font(.smallLabel).foregroundStyle(Palette.secondary) }; Spacer(); Text("\(meeting.durationMinutes) min").font(.smallLabel).foregroundStyle(Palette.tertiary) }.foregroundStyle(Palette.text).padding(.vertical, 11).overlay(alignment: .bottom) { Rectangle().fill(Palette.divider).frame(height: 1) } }
 }
 
 struct EmailRow: View {

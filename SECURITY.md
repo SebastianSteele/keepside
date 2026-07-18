@@ -1,6 +1,6 @@
 # Security
 
-Client HQ stores workspace data locally in the current macOS user's Application
+Keepside stores workspace data locally in the current macOS user's Application
 Support directory. It does not encrypt the workspace itself, so users should
 enable FileVault and protect their Mac account.
 

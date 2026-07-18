@@ -1,6 +1,6 @@
-# Client HQ architecture
+# Keepside architecture
 
-Client HQ is a single-operator, local-first macOS app built with SwiftUI and the
+Keepside is a single-operator, local-first macOS app built with SwiftUI and the
 Observation framework. Its design is intentionally small and explicit.
 
 ## Canonical ownership
@@ -30,10 +30,10 @@ changes should add an explicit migration before increasing that number.
 
 ## Product boundaries
 
-Client HQ does not contain hosted services, user accounts, automation rules,
+Keepside does not contain hosted services, user accounts, automation rules,
 webhooks, AI features, credential storage, or vendor-specific integrations.
 Email composition uses the system `mailto:` handler. Email history is local and
-must not imply that Client HQ sent, received, or synchronized a message itself.
+must not imply that Keepside sent, received, or synchronized a message itself.
 
 ## Interface
 

@@ -241,7 +241,7 @@ final class ClientStore {
 
     private static func defaultStorageURL() -> URL {
         let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first!
-        return base.appendingPathComponent("ClientHQ", isDirectory: true).appendingPathComponent("workspace.json")
+        return base.appendingPathComponent("Keepside", isDirectory: true).appendingPathComponent("workspace.json")
     }
 
     private static func load(from url: URL) -> WorkspaceData? {

@@ -1,16 +1,16 @@
 import SwiftUI
 
 @main
-struct ClientHQApp: App {
+struct KeepsideApp: App {
     @State private var store = ClientStore()
     @State private var appState = AppState()
 
     var body: some Scene {
-        WindowGroup("Client HQ") {
+        WindowGroup("Keepside") {
             RootView()
                 .environment(store)
                 .environment(appState)
-                .preferredColorScheme(.dark)
+                .preferredColorScheme(.light)
                 .frame(minWidth: 1080, minHeight: 700)
         }
         .windowStyle(.hiddenTitleBar)

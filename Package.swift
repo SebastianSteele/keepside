@@ -2,21 +2,22 @@
 import PackageDescription
 
 let package = Package(
-    name: "ClientHQ",
+    name: "Keepside",
     platforms: [.macOS(.v14)],
     products: [
-        .executable(name: "ClientHQ", targets: ["ClientHQ"])
+        .executable(name: "Keepside", targets: ["Keepside"])
     ],
     targets: [
         .executableTarget(
-            name: "ClientHQ",
-            path: "Sources/ClientHQ",
+            name: "Keepside",
+            path: "Sources/Keepside",
+            resources: [.process("Resources")],
             swiftSettings: [.unsafeFlags(["-parse-as-library"])]
         ),
         .testTarget(
-            name: "ClientHQTests",
-            dependencies: ["ClientHQ"],
-            path: "Tests/ClientHQTests"
+            name: "KeepsideTests",
+            dependencies: ["Keepside"],
+            path: "Tests/KeepsideTests"
         )
     ]
 )

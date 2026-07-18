@@ -21,7 +21,7 @@ private struct EditorShell<Content: View>: View {
         VStack(spacing: 0) {
             HStack {
                 VStack(alignment: .leading, spacing: 3) {
-                    Text(title).font(.system(size: 20, weight: .semibold, design: .rounded)).foregroundStyle(Palette.text)
+                    Text(title).font(.system(size: 22, weight: .semibold, design: .serif)).foregroundStyle(Palette.text)
                     Text(subtitle).font(.bodyRegular).foregroundStyle(Palette.secondary)
                 }
                 Spacer()
@@ -196,7 +196,7 @@ struct EmailEditor: View {
             HStack {
                 VStack(alignment: .leading, spacing: 3) {
                     Text(value.direction == .outgoing ? "Write email" : "Log received email")
-                        .font(.system(size: 20, weight: .semibold, design: .rounded))
+                        .font(.system(size: 22, weight: .semibold, design: .serif))
                     Text("Keep the conversation attached to the client relationship.")
                         .font(.bodyRegular).foregroundStyle(Palette.secondary)
                 }
